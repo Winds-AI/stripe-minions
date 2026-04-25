@@ -1,6 +1,6 @@
-# 0-Prototyping
+# Stripe Minions
 
-Minimal v0 structure for proving one TypeScript CLI task run.
+Demo agent harness inspired by Stripe Minions: ephemeral coding agents working in Daytona sandboxes and preparing PRs for human review.
 
 Current shape:
 
@@ -9,8 +9,11 @@ package.json
 tsconfig.json
 src/
   cli.ts
+  daytona.ts
   run.ts
   task.ts
+scripts/
+  refresh-codex-snapshot.ts
 bin/
   stripe-minions
 tasks/
@@ -30,7 +33,13 @@ Run a task file:
 ./bin/stripe-minions tasks/example.json
 ```
 
-The command creates a timestamped folder under `runs/` with:
+Refresh the daily Codex snapshot manually:
+
+```bash
+npm run refresh:codex-snapshot
+```
+
+The task command creates a timestamped folder under `runs/` with:
 
 - `task.json`: the task input copied into the run.
 - `run.json`: lifecycle metadata for this run.

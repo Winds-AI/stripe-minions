@@ -3,6 +3,7 @@
   "title": "Explore a small Codex docs task",
   "repo": "openai/codex",
   "baseBranch": "main",
+  "taskBranch": "minion/codex-docs-example",
   "command": "echo \"hello from daytona\" && pwd && uname -a",
   "requester": "Meet",
   "tags": ["prototype", "codex", "docs"],

@@ -28,7 +28,7 @@ Define the first credible demo shape for a Stripe Minions-style agent harness us
 - How should Pi session exports be viewed live while work is running, then persisted and viewed after sandbox shutdown?
 - How should the live viewer receive updates from a growing Pi session file inside the sandbox?
 - Should a custom viewer use Pi's session HTML directly, or convert session data into a product-specific UI with separate metadata?
-- What should `0-prototyping/` prove before a real architecture version starts?
+- What should the prototype prove before a real architecture hardens?
 
 ## Constraints
 
@@ -48,10 +48,18 @@ Define the first credible demo shape for a Stripe Minions-style agent harness us
 
 ## Current Prototype Result
 
-`0-prototyping/` now has a minimal repo-local TypeScript CLI wrapper:
+The repo now has a minimal repo-local TypeScript CLI wrapper:
 
 ```bash
 ./bin/stripe-minions tasks/example.json
 ```
 
 It loads a task file and creates a timestamped run folder with `task.json`, `run.json`, and `logs.txt`. It does not create `result.json` yet because the agent outcome contract is intentionally future-only until a real agent flow exists.
+
+The daily Daytona snapshot refresh is represented by:
+
+```bash
+npm run refresh:codex-snapshot
+```
+
+GitHub Actions will run that script on a daily schedule from `.github/workflows/refresh-codex-snapshot.yml`.

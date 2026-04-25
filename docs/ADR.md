@@ -6,20 +6,6 @@ Only include sections and alternatives that were actually discussed or are neces
 
 Allowed status values: `Proposed | Discussing | Accepted | Superseded`
 
-## Example: Use Root Version Directories for Experiments
-
-Date: YYYY-MM-DD
-
-Status: Accepted
-
-Decision: Keep major experiments in root directories with numeric prefixes.
-
-Reason: Versions should be easy to inspect side by side without switching branches.
-
-Alternatives rejected:
-
-- Branch-only experiments: harder to compare in one workspace.
-
 ## ADR-0001: Start With a Minimal CLI Interface
 
 Date: 2026-04-25
@@ -45,3 +31,13 @@ Status: Accepted
 Decision: Build the v0 CLI and harness prototype in TypeScript.
 
 Reason: TypeScript keeps the first prototype close to Pi, Daytona, Node tooling, and likely future web/viewer work.
+
+## ADR-0003: Keep Auth Out of Daily Snapshots
+
+Date: 2026-04-25
+
+Status: Accepted
+
+Decision: Daily Daytona snapshots should prepare the agent environment, Pi install, OpenAI Codex checkout, and Codex dependencies, but should not contain ChatGPT Codex auth. Auth should be injected into each sandbox at run start.
+
+Reason: Snapshot refresh should be about reproducible environment speed and repo/dependency freshness. Injecting auth per run keeps token rotation simpler and avoids carrying secrets forward through long-lived snapshots.

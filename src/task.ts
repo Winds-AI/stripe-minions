@@ -8,6 +8,7 @@ export type Task = {
   repo: string;
   prompt: string;
   baseBranch: string;
+  taskBranch: string;
   command: string;
   requester: string;
   tags: string[];
@@ -29,6 +30,7 @@ export async function loadTask(taskPath: string): Promise<Task> {
       repo: readRequiredString(parsed, "repo"),
       prompt: readRequiredString(parsed, "prompt"),
       baseBranch: readRequiredString(parsed, "baseBranch"),
+      taskBranch: readRequiredString(parsed, "taskBranch"),
       command: readRequiredString(parsed, "command"),
       requester: readRequiredString(parsed, "requester"),
       tags: readRequiredStringArray(parsed, "tags"),

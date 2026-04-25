@@ -36,6 +36,10 @@ Curated findings for the agent harness project. Keep raw exploration out of this
 - Session archives may need task-based names, metadata, and object storage such as S3 so closed-sandbox work can still be reviewed later for debugging or other reasons.
 - A custom viewer could render Pi session HTML and combine it with our separate metadata when the product needs extra task, requester, sandbox, repo, branch, PR, status, or review information.
 - Daytona provides sandboxes, snapshots, CLI/API access, and a TypeScript SDK. Relevant docs are available as `llms.txt` and `llms-full.txt` for agent-friendly lookup.
+- Daytona TypeScript sandboxes currently start as `daytona` with `HOME=/home/daytona`, but custom image snapshots based on `node:24-bookworm` started as `root` with `HOME=/root`.
+- Pi `0.70.2` can use ChatGPT Codex subscription auth from `~/.pi/agent/auth.json`; for the tested account, `openai-codex/gpt-5.2` worked while some `gpt-5.1` Codex variants were rejected as unsupported.
+- Public Stripe Minions summaries describe isolated, pre-warmed AWS EC2 devboxes that spin up in about 10 seconds with Stripe code and services pre-loaded; secondary summaries say their warm pool already has the monorepo clone, Bazel/type-check caches warmed, and checkout near/latest master.
+- Common agent/CI pattern for balancing speed and freshness is a warm repo or cache plus a deterministic per-run sync step: fetch latest, reset/checkout the requested base SHA, clean task outputs carefully, then create a task branch.
 
 ## Research Rules
 

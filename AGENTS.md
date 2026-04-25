@@ -37,8 +37,6 @@ Before making code changes, explain:
 - What error handling and edge cases are relevant.
 - Any important tradeoffs or simpler alternatives.
 
-For `0-prototyping/`, keep implemented error handling simple unless Meet asks for more. Still discuss likely failures and edge cases during planning so the chosen simple behavior is explicit.
-
 ## Before Changing Logic/Code
 
 - identify affecting sections and update those only.
@@ -53,7 +51,6 @@ Read these before meaningful work:
 1. `docs/STATE.md` for current status, active plan, open questions, and next action.
 2. `docs/ADR.md` for actual product, code, architecture, and harness design decisions.
 3. `docs/RESEARCH.md` for curated research notes and source links.
-4. The active version directory `AGENTS.md`, if working inside a version directory.
 
 Do not create new global context files unless the human agrees.
 
@@ -73,15 +70,15 @@ After meaningful planning, research, or execution:
 - Update `docs/ADR.md` only for product, code, architecture, or harness design decisions.
 - Update `docs/RESEARCH.md` only with useful, curated findings.
 
-## Version Directories
+## Prototype Scope
 
-Experiments live in root version directories such as `0-prototyping/`.
+Keep the harness small and testable while we learn the real integration constraints.
 
-Each version directory must include its own `AGENTS.md` explaining:
-
-- Purpose.
-- Scope.
-- What success looks like.
-- What should not be optimized yet.
+- Small experiments and throwaway scripts are allowed.
+- Do not optimize for production architecture, polished UI, or many repositories yet.
+- Generated run folders should stay minimal until real agent execution exists:
+  - `task.json`: exact snapshot of the human-authored task input.
+  - `run.json`: runner lifecycle metadata only.
+  - `logs.txt`: timestamped narrative logs from the runner.
 
 Use code comments only for context that future maintainers need at the point of change.
