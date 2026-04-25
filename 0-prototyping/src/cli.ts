@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "dotenv/config";
+import { runDaytonaTask } from "./daytona.js";
 import { createRun } from "./run.js";
 import { loadTask } from "./task.js";
 
@@ -17,22 +19,34 @@ async function main(): Promise<void> {
   const task = await loadTask(taskPath);
   const run = await createRun(task);
 
-  // 3. Placeholder execution: for now we only prove lifecycle logging.
-  await run.appendLog(`Loaded task "${task.title}" for ${task.repo}`);
-  await run.appendLog("No sandbox, agent, or result contract is wired yet.");
+  try {
+    // 3. Run the smallest Daytona lifecycle: create sandbox, execute command, delete sandbox.
+    await run.appendLog(`Loaded task "${task.title}" for ${task.repo}`);
+    const exitCode = await runDaytonaTask(task, run);
 
-  // 4. Mark the runner lifecycle complete after current artifacts are written.
-  const record = await run.updateRecord({
-    status: "succeeded",
-    finishedAt: new Date().toISOString(),
-  });
+    // 4. Mark the runner lifecycle complete after current artifacts are written.
+    const record = await run.updateRecord({
+      status: exitCode === 0 ? "succeeded" : "failed",
+      finishedAt: new Date().toISOString(),
+      command: { exitCode },
+    });
 
-  console.log(`Created run ${record.id}`);
-  console.log(`Artifacts written to ${run.directory}`);
+    console.log(`Created run ${record.id}`);
+    console.log(`Artifacts written to ${run.directory}`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    await run.appendLog(`Run failed: ${message}`);
+    await run.updateRecord({
+      status: "failed",
+      finishedAt: new Date().toISOString(),
+      error: message,
+    });
+    throw error;
+  }
 }
 
 function printUsage(): void {
-  console.error("Usage: npm run task -- <task-file>");
+  console.error("Usage: ./bin/stripe-minions <task-file>");
 }
 
 // Keep top-level errors readable for CLI use.

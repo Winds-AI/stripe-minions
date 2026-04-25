@@ -11,6 +11,16 @@ export type RunRecord = {
   status: RunStatus;
   startedAt: string;
   finishedAt?: string;
+  sandbox?: {
+    provider: "daytona";
+    id?: string;
+    state?: string;
+    deleted?: boolean;
+  };
+  command?: {
+    exitCode?: number;
+  };
+  error?: string;
 };
 
 // Runtime helpers the CLI uses while one run is active.

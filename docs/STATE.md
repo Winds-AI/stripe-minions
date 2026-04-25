@@ -4,7 +4,7 @@ Last updated: 2026-04-25
 
 ## Current Goal
 
-Refine the minimal TypeScript CLI runner before adding real agent execution.
+Decide the next execution step after the minimal repo-local TypeScript CLI skeleton.
 
 ## Current Mode
 
@@ -26,10 +26,10 @@ Purpose: discover the real pain points in building the harness before committing
 - What exact OpenAI Codex repo workflow should the demo support first?
 - What Daytona snapshot contents are required for a useful Codex sandbox?
 - What is the smallest end-to-end PR loop worth demonstrating?
-- What metadata and logs should every run preserve before an agent result contract exists?
+- What should the CLI execute first: a local command, Pi directly, or a Daytona-backed Pi run?
 - How should agents discover and choose MCP tools from a company-wide tool arsenal?
 - How should Pi session HTML exports be viewed live, then named, stored, and served after sandbox shutdown?
 
 ## Next Action
 
-Use the repo-local `./bin/stripe-minions` CLI from `0-prototyping/`, inspect the generated run folder, then decide the next execution step: local command first or Pi invocation first.
+Discuss and choose the next prototype step. Current recommendation: add local command execution before Pi or Daytona so the runner can learn process capture, exit codes, logs, and failure states with minimal integration risk.

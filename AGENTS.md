@@ -34,7 +34,17 @@ Before making code changes, explain:
 - What will change.
 - Which files are likely involved.
 - What command or workflow will look like after the change.
+- What error handling and edge cases are relevant.
 - Any important tradeoffs or simpler alternatives.
+
+For `0-prototyping/`, keep implemented error handling simple unless Meet asks for more. Still discuss likely failures and edge cases during planning so the chosen simple behavior is explicit.
+
+## Before Changing Logic/Code
+
+- identify affecting sections and update those only.
+- remove dead code and dead instructions.
+- if important then ask meet for decision.
+- during trying multiple things and having trouble, if at the end we have right solution then we need to think back and remove everything non-related to proper final solution to keep it clean and remove dead/error prone code.
 
 ## Required Context Files
 

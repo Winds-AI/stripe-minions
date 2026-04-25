@@ -40,7 +40,18 @@ Define the first credible demo shape for a Stripe Minions-style agent harness us
 
 ## Next Steps
 
-1. Read and summarize the two Stripe Minions posts.
-2. Extract product capabilities and architecture hints.
-3. Compare those hints against Pi, Daytona, Codex, CLI, Slack, and MCP needs.
-4. Propose the minimal CLI v0 scope for `0-prototyping/`.
+1. Review the current repo-local CLI skeleton and generated run artifacts.
+2. Decide the next execution step: local command first, Pi direct first, or Daytona-backed run first.
+3. Read and summarize the two Stripe Minions posts before expanding the product surface.
+4. Extract product capabilities and architecture hints.
+5. Compare those hints against Pi, Daytona, Codex, CLI, Slack, and MCP needs.
+
+## Current Prototype Result
+
+`0-prototyping/` now has a minimal repo-local TypeScript CLI wrapper:
+
+```bash
+./bin/stripe-minions tasks/example.json
+```
+
+It loads a task file and creates a timestamped run folder with `task.json`, `run.json`, and `logs.txt`. It does not create `result.json` yet because the agent outcome contract is intentionally future-only until a real agent flow exists.

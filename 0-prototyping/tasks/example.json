@@ -3,6 +3,7 @@
   "title": "Explore a small Codex docs task",
   "repo": "openai/codex",
   "baseBranch": "main",
+  "command": "echo \"hello from daytona\" && pwd && uname -a",
   "requester": "Meet",
   "tags": ["prototype", "codex", "docs"],
   "prompt": "Inspect the Codex repository docs and identify one small documentation improvement that could be turned into a pull request."
