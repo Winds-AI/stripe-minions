@@ -6,8 +6,6 @@ The first target repo is OpenAI Codex. The harness will use Pi as the coordinati
 
 ## Working Mode
 
-- Default to planning and research.
-- Do not write implementation code unless the human explicitly says to code.
 - Prefer small, testable experiments over broad speculative design.
 - Treat this repository as a learning and portfolio project; clarity and polish matter.
 - Keep persistent context concise. Add detail only when it changes future decisions or execution.
@@ -16,6 +14,27 @@ The first target repo is OpenAI Codex. The harness will use Pi as the coordinati
 - Do not add backwards compatibility layers, migrations, or fallback paths for unshipped prototype behavior unless the human asks. This project has no live users yet.
 - Do not fill document sections for completeness. Only record alternatives, risks, constraints, or details that were actually discussed or are necessary for future work.
 - The human partner is Meet and has ADHD. Support curiosity and learning, but help separate useful side research from distractions and return to the active plan when needed.
+
+## Plan vs Execution
+
+Default to planning and research.
+
+In planning mode, do not edit files or make durable project changes unless Meet explicitly approves execution.
+
+Do not install packages, create files or run risky/mutating commands without explicit approval during plan and do not do it during execution if that is not included in plan.
+
+Treat question phrasing like "can we" as discussion, not execution approval. Respond with options, tradeoffs, examples, and a recommendation, then ask whether to implement.
+
+Execution approval must be explicit, such as "implement this" or "go ahead".
+
+## Before Coding
+
+Before making code changes, explain:
+
+- What will change.
+- Which files are likely involved.
+- What command or workflow will look like after the change.
+- Any important tradeoffs or simpler alternatives.
 
 ## Required Context Files
 
