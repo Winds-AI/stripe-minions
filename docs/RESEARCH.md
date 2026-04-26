@@ -44,6 +44,9 @@ Curated findings for the agent harness project. Keep raw exploration out of this
 - OpenClaw's public docs describe a harness/runtime model: a main orchestrator can select PI, Codex, ACP, or custom harness plugins. This supports treating the inner coding agent as replaceable behind a runner interface.
 - For this project, Pi CLI plus Pi's generated session HTML is a plausible first runner/viewer path because it already captures messages, tool calls, and session history. Treat the HTML as a session artifact, not the only source of truth; keep minimal structured metadata such as task id, prompt, repo, branch, sandbox id, status, session artifact path, PR URL, and timestamps.
 - Pi SDK may become preferable if it provides structured streaming events, native resume/session ids, or cleaner integration than reading Pi CLI session artifacts. Until then, a `PiCliRunner` behind a small `AgentRunner` abstraction keeps the prototype flexible.
+- Slack Events API best practices: verify requests using the raw body and signing secret, respond with an HTTP 2xx within 3 seconds, avoid doing slow work before acknowledgement, and use retries headers carefully to avoid duplicate side effects.
+- Slack slash command best practices: payloads are `application/x-www-form-urlencoded`; use `user_id`, `channel_id`, and other IDs rather than names; respond within 3 seconds; return explicit `response_type`; enable escaping so mentions/channels/links arrive as stable Slack IDs.
+- Cloudflare Workers fits the Slack receiver role well because Workers provide fast HTTP handlers, Web Crypto for HMAC verification, `ctx.waitUntil` for post-ack work, and encrypted deployed secrets via `wrangler secret put`.
 
 ## Research Rules
 

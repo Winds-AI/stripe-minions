@@ -6,18 +6,40 @@ type Env = {
 type SlackEventEnvelope = {
   type?: string;
   challenge?: string;
+  event_id?: string;
   event?: {
     type?: string;
     channel?: string;
     ts?: string;
     thread_ts?: string;
     text?: string;
+    subtype?: string;
+    bot_id?: string;
   };
+};
+
+type SlackSlashCommand = {
+  command: string;
+  text: string;
+  response_url: string;
+  trigger_id: string;
+  user_id: string;
+  channel_id: string;
+  team_id: string;
+  api_app_id?: string;
+  ssl_check?: string;
+};
+
+type SlackPostMessageResponse = {
+  ok: boolean;
+  error?: string;
+  ts?: string;
 };
 
 const HELLO_WORLD = "Hello world from Banaaanans!";
 const SIGNATURE_VERSION = "v0";
 const FIVE_MINUTES_IN_SECONDS = 60 * 5;
+const SLACK_API_BASE_URL = "https://slack.com/api";
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -27,18 +49,22 @@ export default {
       return json({ ok: true });
     }
 
+    if (!isKnownSlackRoute(url.pathname)) {
+      return text("Not found", 404);
+    }
+
     if (request.method !== "POST") {
-      return new Response("Not found", { status: 404 });
+      return text("Method not allowed", 405);
     }
 
     const rawBody = await request.text();
     const isVerified = await verifySlackRequest(request, rawBody, env.SLACK_SIGNING_SECRET);
     if (!isVerified) {
-      return new Response("Invalid Slack signature", { status: 401 });
+      return text("Invalid Slack signature", 401, { "x-slack-no-retry": "1" });
     }
 
     if (url.pathname === "/slack/events") {
-      return handleSlackEvents(rawBody, env, ctx);
+      return handleSlackEvents(request, rawBody, env, ctx);
     }
 
     if (url.pathname === "/slack/commands") {
@@ -49,19 +75,31 @@ export default {
       return json({ text: HELLO_WORLD });
     }
 
-    return new Response("Not found", { status: 404 });
+    return text("Not found", 404);
   },
 };
 
-async function handleSlackEvents(rawBody: string, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const payload = JSON.parse(rawBody) as SlackEventEnvelope;
+async function handleSlackEvents(
+  request: Request,
+  rawBody: string,
+  env: Env,
+  ctx: ExecutionContext,
+): Promise<Response> {
+  const payload = parseJson<SlackEventEnvelope>(rawBody);
+  if (!payload) {
+    return text("Invalid JSON payload", 400, { "x-slack-no-retry": "1" });
+  }
 
   if (payload.type === "url_verification" && payload.challenge) {
     return json({ challenge: payload.challenge });
   }
 
-  if (payload.event?.type === "app_mention" && payload.event.channel) {
-    // Acknowledge Slack immediately, then post the actual message asynchronously.
+  if (isSlackRetry(request)) {
+    return json({ ok: true, retry_ignored: true });
+  }
+
+  if (shouldReplyToEvent(payload)) {
+    // Slack requires a 2xx response within 3 seconds; waitUntil keeps the reply work off the ack path.
     ctx.waitUntil(replyToSlackEvent(payload.event, env.SLACK_BOT_TOKEN));
   }
 
@@ -69,17 +107,17 @@ async function handleSlackEvents(rawBody: string, env: Env, ctx: ExecutionContex
 }
 
 function handleSlackCommand(rawBody: string): Response {
-  const form = new URLSearchParams(rawBody);
-  const command = form.get("command");
+  const command = parseSlashCommand(rawBody);
 
-  if (command !== "/banaaanans") {
-    return json({ text: `Unknown command: ${command ?? "missing"}` }, 400);
+  if (command.ssl_check === "1") {
+    return text("OK");
   }
 
-  return json({
-    response_type: "in_channel",
-    text: HELLO_WORLD,
-  });
+  if (command.command !== "/banaaanans") {
+    return slashResponse(`Unknown command: ${command.command || "missing"}`, "ephemeral");
+  }
+
+  return slashResponse(HELLO_WORLD, "in_channel");
 }
 
 async function replyToSlackEvent(
@@ -90,7 +128,7 @@ async function replyToSlackEvent(
     return;
   }
 
-  const response = await fetch("https://slack.com/api/chat.postMessage", {
+  const response = await fetch(`${SLACK_API_BASE_URL}/chat.postMessage`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${botToken}`,
@@ -103,10 +141,47 @@ async function replyToSlackEvent(
     }),
   });
 
-  const result = await response.json<{ ok: boolean; error?: string }>();
+  const result = await response.json<SlackPostMessageResponse>();
   if (!result.ok) {
     throw new Error(`Slack chat.postMessage failed: ${result.error ?? "unknown_error"}`);
   }
+}
+
+function shouldReplyToEvent(payload: SlackEventEnvelope): payload is SlackEventEnvelope & {
+  event: NonNullable<SlackEventEnvelope["event"]> & { channel: string };
+} {
+  const event = payload.event;
+
+  if (!event?.channel || event.bot_id || event.subtype) {
+    return false;
+  }
+
+  return event.type === "app_mention";
+}
+
+function parseSlashCommand(rawBody: string): SlackSlashCommand {
+  const form = new URLSearchParams(rawBody);
+  return {
+    command: form.get("command") ?? "",
+    text: form.get("text") ?? "",
+    response_url: form.get("response_url") ?? "",
+    trigger_id: form.get("trigger_id") ?? "",
+    user_id: form.get("user_id") ?? "",
+    channel_id: form.get("channel_id") ?? "",
+    team_id: form.get("team_id") ?? "",
+    api_app_id: form.get("api_app_id") ?? undefined,
+    ssl_check: form.get("ssl_check") ?? undefined,
+  };
+}
+
+function isSlackRetry(request: Request): boolean {
+  return request.headers.has("x-slack-retry-num");
+}
+
+function isKnownSlackRoute(pathname: string): boolean {
+  return pathname === "/slack/events" ||
+    pathname === "/slack/commands" ||
+    pathname === "/slack/interactions";
 }
 
 async function verifySlackRequest(
@@ -160,11 +235,40 @@ function timingSafeEqual(left: string, right: string): boolean {
   return difference === 0;
 }
 
-function json(body: unknown, status = 200): Response {
+function parseJson<T>(rawBody: string): T | null {
+  try {
+    return JSON.parse(rawBody) as T;
+  } catch {
+    return null;
+  }
+}
+
+function slashResponse(
+  message: string,
+  responseType: "ephemeral" | "in_channel",
+): Response {
+  return json({
+    response_type: responseType,
+    text: message,
+  });
+}
+
+function json(body: unknown, status = 200, headers: HeadersInit = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      ...headers,
+    },
+  });
+}
+
+function text(body: string, status = 200, headers: HeadersInit = {}): Response {
+  return new Response(body, {
+    status,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      ...headers,
     },
   });
 }

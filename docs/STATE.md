@@ -31,10 +31,12 @@ Planning and research by default. Implementation starts only after explicit huma
 - Stripe Minions use a fork of Goose wrapped by deterministic orchestration; this points toward a small harness around a replaceable agent runner rather than delegating all workflow control to a raw agent CLI.
 - OpenClaw's harness model supports the same idea: keep orchestration separate from the specific inner coding agent/runtime.
 - Pi CLI session HTML may satisfy the near-term requirement to stream/view agent work while running and preserve the finished session, but minimal structured run metadata is still needed outside the HTML artifact.
-- Slack app manifest work has started for `Banaaanans`: bot user, app mention events, direct-message events, slash command, interactivity endpoint, and bot-token scopes are configured with placeholder HTTPS URLs.
-- A first Cloudflare Worker Slack bot now lives under `slack-bot/`. It verifies Slack signatures, responds to `/banaaanans`, handles `app_mention`, and posts `Hello world from Banaaanans!`.
-- The Slack bot Worker has been deployed to `https://banaaanans-slack-bot.windoser-ai.workers.dev`; the manifest URLs now point to that deployment.
+- Slack app manifest is configured for `Banaaanans`: bot user, `/banaaanans` slash command, app mention and message events, interactivity endpoint, broad conversation/user read scopes for future agent context, and `chat:write`/`chat:write.public` for posting.
+- The `/banaaanans` command uses `should_escape: true` so Slack sends mentions, channels, and links as stable Slack IDs in command payload text.
+- A first Cloudflare Worker Slack bot lives under `slack-bot/`. It uses plain TypeScript, verifies Slack request signatures from the raw body, fast-acks Events API requests, uses `ctx.waitUntil` for async replies, ignores Slack retries, handles `/health`, and responds to `/banaaanans` plus `app_mention` with `Hello world from Banaaanans!`.
+- The Slack bot Worker has been deployed and redeployed at `https://banaaanans-slack-bot.windoser-ai.workers.dev`; Wrangler secrets are configured in Cloudflare for `SLACK_BOT_TOKEN` and `SLACK_SIGNING_SECRET`.
+- `slack-bot/` uses pnpm and `pnpm run typecheck` passed after the Worker refactor.
 
 ## Next Action
 
-Update the Slack app manifest in Slack, reinstall the app if prompted, then test `/banaaanans hello` and `@Banaaanans hello`.
+Update/reinstall the Slack app manifest in the Slack app dashboard if the latest manifest changes are not already applied, then test `/banaaanans hello` and `@Banaaanans hello` in a channel where the bot is present.

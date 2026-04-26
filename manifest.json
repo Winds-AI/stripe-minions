@@ -14,7 +14,7 @@
                 "command": "/banaaanans",
                 "description": "Ask Banaaanans to start or inspect an agent task.",
                 "usage_hint": "hello",
-                "should_escape": false,
+                "should_escape": true,
                 "url": "https://banaaanans-slack-bot.windoser-ai.workers.dev/slack/commands"
             }
         ]
