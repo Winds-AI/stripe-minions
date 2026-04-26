@@ -1,0 +1,2 @@
+SLACK_BOT_TOKEN=xoxb-your-bot-user-oauth-token
+SLACK_SIGNING_SECRET=your-slack-signing-secret

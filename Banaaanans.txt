@@ -1,0 +1,6 @@
+App ID = A0AVA008D5L
+Date of App Creation = April 26, 2026
+Client ID = 10994619403285.10996000285190
+Client Secret = a7e7d2d4a799c1c1b6e270ec4f49ff98
+Signing Secret = e7da6dcd1aa2b0ffd3a8f0cc15c7e5fd
+Verification Token = ZmAc3QluQccwonqho74gGlTL

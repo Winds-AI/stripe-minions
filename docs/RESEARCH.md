@@ -37,6 +37,13 @@ Curated findings for the agent harness project. Keep raw exploration out of this
 - Daytona provides sandboxes, snapshots, CLI/API access, and a TypeScript SDK. Relevant docs are available as `llms.txt` and `llms-full.txt` for agent-friendly lookup.
 - Public Stripe Minions summaries describe isolated, pre-warmed AWS EC2 devboxes that spin up in about 10 seconds with Stripe code and services pre-loaded; secondary summaries say their warm pool already has the monorepo clone, Bazel/type-check caches warmed, and checkout near/latest master.
 - Common agent/CI pattern for balancing speed and freshness is a warm repo or cache plus a deterministic per-run sync step: fetch latest, reset/checkout the requested base SHA, clean task outputs carefully, then create a task branch.
+- In Stripe Minions, devboxes are isolated cloud development machines for agents and humans. Public sources name AWS EC2, pre-warmed code/tools/services, no production access, and reuse of normal developer tooling as key properties.
+- Stripe Minions are described as using a fork of Block's open-source Goose agent, not a simple shell-out to the stock Goose CLI. Stripe customized the orchestration around the agent loop for git operations, linting, tests, CI retry limits, and PR creation.
+- Stripe's Toolshed pattern is a central MCP server with hundreds of internal tools. Public descriptions emphasize deterministic context preparation and curated relevant tools/context rather than exposing every tool to the agent and hoping it explores correctly.
+- CI flake detection is best understood as a pattern detector: the same test has inconsistent pass/fail results on the same or unrelated code changes. CI can create tickets or trigger a Minion-style workflow, but the agent still investigates and fixes the underlying cause.
+- OpenClaw's public docs describe a harness/runtime model: a main orchestrator can select PI, Codex, ACP, or custom harness plugins. This supports treating the inner coding agent as replaceable behind a runner interface.
+- For this project, Pi CLI plus Pi's generated session HTML is a plausible first runner/viewer path because it already captures messages, tool calls, and session history. Treat the HTML as a session artifact, not the only source of truth; keep minimal structured metadata such as task id, prompt, repo, branch, sandbox id, status, session artifact path, PR URL, and timestamps.
+- Pi SDK may become preferable if it provides structured streaming events, native resume/session ids, or cleaner integration than reading Pi CLI session artifacts. Until then, a `PiCliRunner` behind a small `AgentRunner` abstraction keeps the prototype flexible.
 
 ## Research Rules
 

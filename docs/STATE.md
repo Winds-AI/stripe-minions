@@ -4,7 +4,7 @@ Last updated: 2026-04-26
 
 ## Current Goal
 
-Re-evaluate the agent harness implementation path from a clean planning baseline.
+Build the first Slack bot entrypoint for Banaaanans, starting with a hello-world response.
 
 ## Current Mode
 
@@ -16,19 +16,25 @@ Planning and research by default. Implementation starts only after explicit huma
 
 ## Open Questions
 
-- Which Stripe Minions articles and talks should be treated as primary sources?
 - What target repository workflow should the demo support first?
 - What sandbox or execution environment is best for safe, fast agent runs?
 - What is the smallest end-to-end PR loop worth demonstrating?
 - How should agents discover and choose MCP tools from a company-wide tool arsenal?
 - How should agent session output be viewed live, then named, stored, and served after sandbox shutdown?
 - Should the first implementation use an existing agent CLI, an SDK, or a smaller custom runner?
+- Should the first runner use Pi CLI session HTML as the live/archive artifact, or Pi SDK structured events if available?
 
 ## Recent Findings
 
 - Public Stripe Minions summaries emphasize isolated, pre-warmed developer environments, deterministic orchestration around agent loops, fast local feedback, and human-reviewed PR output.
 - Durable implementation decisions have been cleared so the next direction can be evaluated without carrying prior architecture commitments.
+- Stripe Minions use a fork of Goose wrapped by deterministic orchestration; this points toward a small harness around a replaceable agent runner rather than delegating all workflow control to a raw agent CLI.
+- OpenClaw's harness model supports the same idea: keep orchestration separate from the specific inner coding agent/runtime.
+- Pi CLI session HTML may satisfy the near-term requirement to stream/view agent work while running and preserve the finished session, but minimal structured run metadata is still needed outside the HTML artifact.
+- Slack app manifest work has started for `Banaaanans`: bot user, app mention events, direct-message events, slash command, interactivity endpoint, and bot-token scopes are configured with placeholder HTTPS URLs.
+- A first Cloudflare Worker Slack bot now lives under `slack-bot/`. It verifies Slack signatures, responds to `/banaaanans`, handles `app_mention`, and posts `Hello world from Banaaanans!`.
+- The Slack bot Worker has been deployed to `https://banaaanans-slack-bot.windoser-ai.workers.dev`; the manifest URLs now point to that deployment.
 
 ## Next Action
 
-Choose the next implementation path to investigate, then write or update a focused plan before coding.
+Update the Slack app manifest in Slack, reinstall the app if prompted, then test `/banaaanans hello` and `@Banaaanans hello`.
