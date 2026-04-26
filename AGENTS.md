@@ -72,13 +72,6 @@ After meaningful planning, research, or execution:
 
 ## Prototype Scope
 
-Keep the harness small and testable while we learn the real integration constraints.
-
+- keep the harness small and testable while we learn the real integration constraints.
 - Small experiments and throwaway scripts are allowed.
-- Do not optimize for production architecture, polished UI, or many repositories yet.
-- Generated run folders should stay minimal until real agent execution exists:
-  - `task.json`: exact snapshot of the human-authored task input.
-  - `run.json`: runner lifecycle metadata only.
-  - `logs.txt`: timestamped narrative logs from the runner.
-
-Use code comments only for context that future maintainers need at the point of change.
+- use code comments only for context that future maintainers need at the point of change.

@@ -12,7 +12,7 @@ Planning and research by default. Implementation starts only after explicit huma
 
 ## Active Plan
 
-`docs/plans/2026-04-25-product-shape-research.md`
+-
 
 ## Open Questions
 
