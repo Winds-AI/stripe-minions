@@ -2,7 +2,7 @@
 
 This project builds a demo agent harness inspired by Stripe Minions: ephemeral coding agents working in sandboxed environments, making PRs for human review.
 
-The first target repo is OpenAI Codex. The harness will use Pi as the coordinating agent and Daytona sandboxes with prepared snapshots.
+The exact agent, sandbox provider, repository target, and orchestration shape are still open unless recorded in `docs/ADR.md`.
 
 ## Working Mode
 

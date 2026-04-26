@@ -1,10 +1,10 @@
 # Project State
 
-Last updated: 2026-04-25
+Last updated: 2026-04-26
 
 ## Current Goal
 
-Use a Daytona snapshot that has Pi and the OpenAI Codex repo prepared, while injecting ChatGPT Codex auth into each sandbox at run start.
+Re-evaluate the agent harness implementation path from a clean planning baseline.
 
 ## Current Mode
 
@@ -17,21 +17,18 @@ Planning and research by default. Implementation starts only after explicit huma
 ## Open Questions
 
 - Which Stripe Minions articles and talks should be treated as primary sources?
-- What exact OpenAI Codex repo workflow should the demo support first?
-- What Daytona snapshot contents are required for a useful Codex sandbox?
+- What target repository workflow should the demo support first?
+- What sandbox or execution environment is best for safe, fast agent runs?
 - What is the smallest end-to-end PR loop worth demonstrating?
 - How should agents discover and choose MCP tools from a company-wide tool arsenal?
-- How should Pi session HTML exports be viewed live, then named, stored, and served after sandbox shutdown?
-- What exact Pi install/run command should the Daytona prototype use after auth is in place?
+- How should agent session output be viewed live, then named, stored, and served after sandbox shutdown?
+- Should the first implementation use an existing agent CLI, an SDK, or a smaller custom runner?
 
 ## Recent Findings
 
-- Daytona custom-image snapshot sandboxes based on `node:24-bookworm` start as `root` with `HOME=/root`, so per-run Pi auth should be injected at `/root/.pi/agent/auth.json`.
-- `openai-codex/gpt-5.1` and `openai-codex/gpt-5.1-codex-max` were rejected for this ChatGPT account; `openai-codex/gpt-5.2` worked.
-- Daily snapshots should not include auth. They should install Pi, clone `openai/codex`, and prepare Codex dependencies. Each agent sandbox should receive auth at startup.
-- `package.json`, `src/`, `tasks/`, and `scripts/` are the prototype surface.
-- Daily snapshot refresh will be scheduled by `.github/workflows/refresh-codex-snapshot.yml`, which runs `npm run refresh:codex-snapshot` and updates `CODEX_SNAPSHOT_NAME` plus `CODEX_SNAPSHOT_CODEX_SHA` repository variables after smoke tests pass.
+- Public Stripe Minions summaries emphasize isolated, pre-warmed developer environments, deterministic orchestration around agent loops, fast local feedback, and human-reviewed PR output.
+- Durable implementation decisions have been cleared so the next direction can be evaluated without carrying prior architecture commitments.
 
 ## Next Action
 
-Use `CODEX_SNAPSHOT_NAME` in the agent-run sandbox creation path, then inject auth, fetch latest Codex `main`, and create the task branch from the task file with `git checkout -B <taskBranch>`.
+Choose the next implementation path to investigate, then write or update a focused plan before coding.

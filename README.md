@@ -1,46 +1,17 @@
 # Stripe Minions
 
-Demo agent harness inspired by Stripe Minions: ephemeral coding agents working in Daytona sandboxes and preparing PRs for human review.
+Demo agent harness inspired by Stripe Minions: ephemeral coding agents working in sandboxed environments and preparing PRs for human review.
 
-Current shape:
+This repository is currently a planning and research space for shaping the harness before committing to one implementation path.
 
-```text
-package.json
-tsconfig.json
-src/
-  cli.ts
-  daytona.ts
-  run.ts
-  task.ts
-scripts/
-  refresh-codex-snapshot.ts
-bin/
-  stripe-minions
-tasks/
-  example.json
-runs/
-```
+## Current Focus
 
-Install dependencies:
+- Understand the smallest credible end-to-end coding-agent loop.
+- Compare sandbox, repo preparation, auth, task execution, PR, and review flows.
+- Keep durable decisions in `docs/ADR.md` only after they are actually chosen.
+- Keep curated research in `docs/RESEARCH.md`.
+- Keep current state and next action in `docs/STATE.md`.
 
-```bash
-npm install
-```
+## Working Style
 
-Run a task file:
-
-```bash
-./bin/stripe-minions tasks/example.json
-```
-
-Refresh the daily Codex snapshot manually:
-
-```bash
-npm run refresh:codex-snapshot
-```
-
-The task command creates a timestamped folder under `runs/` with:
-
-- `task.json`: the task input copied into the run.
-- `run.json`: lifecycle metadata for this run.
-- `logs.txt`: timestamped log lines from the runner.
+Prefer small, testable experiments once a direction is chosen. Until then, avoid adding implementation code that locks in architecture too early.
